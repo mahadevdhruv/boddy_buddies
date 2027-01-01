@@ -1,0 +1,333 @@
+MILO'S LEARNING CLUB - REQUIREMENTS (v2)
+=========================================
+
+1. PURPOSE
+   A fun learning app for children under 10 that covers the core school subjects
+   they are taught and must know: General Knowledge, Maths, Reasoning, English,
+   and Science (including body parts). Milo the puppy guides every session.
+   The app is NOT limited to body parts.
+
+2. PLATFORM
+   - Flutter, Android only. Do not add iOS, web, desktop, or macOS targets.
+   - Material 3 (useMaterial3: true).
+   - Built in OpenCode or Claude. Keep all changes inside this Flutter project.
+
+3. AUDIENCE AND AGE RANGE
+   - Ages 3 to 9. Younger children rely on pictures and narration. Older children
+     can read the on-screen text.
+   - Three levels: Little (ages 3 to 5), Middle (ages 6 to 7) and Big (ages 8 to 9).
+     Each level has its own questions for every subject.
+   - Every prompt and feedback message is ALSO spoken with text-to-speech, so
+     reading is never required.
+   - Tapping is the only input. No voice input from the child and no recording
+     of a child's voice. The one exception is a grown-up's own optional
+     recording of four short praise lines, inside the parent area (see 10).
+
+4. SUBJECTS (home screen grid, one tile per subject)
+   a. Maths         (blue)   counting, addition, subtraction, bigger number, number
+                              after, shapes, sides. Some questions are generated
+                              randomly, so each session is different.
+   b. English       (orange) alphabet, vowels, starting letters, rhyming, opposites,
+                              doing words, naming words, plurals, spelling, sentences,
+                              "Complete the sentence".
+   c. General Knowledge (green) days, months, seasons, animals and their sounds,
+                              babies of animals, colours, planets, fruits, countries.
+   d. Reasoning     (purple) patterns, odd one out, does-not-belong, number
+                              sequences, analogies, everyday logic.
+   e. Science & Body (teal)  body parts (tap the body outline), five senses,
+                              living things, plants, sun, animals, melting ice.
+   f. Coding        (indigo) sequences, loops, conditions, debugging, robot steps.
+   g. Music         (pink)   instruments, loud and soft, fast and slow, high and low,
+                              rhythm.
+   h. Geography     (green)  maps, land and water, directions, weather, places.
+   i. Environment   (leaf)   living and non-living, plants and animals, water, air,
+                              reduce, reuse, recycle.
+   j. Culture       (rust)   festivals, dances, food, clothes, monuments.
+   k. History       (brown)  great leaders, freedom, old ways of travel and writing.
+   l. Computers     (slate)  parts of a computer, keyboard and mouse, saving work,
+                              staying safe.
+   m. Know your country (rose) India's symbols, states, rivers and landmarks.
+                              This subject has 20 questions per level, not 40.
+   n. Pictures      (purple) picture play for children who cannot read yet:
+                              matching, sorting, comparing and simple patterns.
+                              The answer cards show a picture only, never a word.
+                              This subject has no printable worksheet.
+   - Every subject has 40 Little, 40 Middle and 40 Big questions, except Know your
+     country (20 each). Maths also adds a few random sums every session.
+   - Challenge is a bonus-only pseudo-subject for the Challenge round and never
+     appears on the home grid, so the grid holds fourteen tiles.
+   - Add a new subject by adding one Subject entry in lib/data/subjects.dart and
+     its question file in lib/data/questions/.
+
+5. SESSION RULES
+   - Each session picks 7 questions from the subject at the chosen level (random
+     order every time). Questions are de-duplicated by their whole signature
+     (prompt, every answer, the visual line and the body target), never by the
+     prompt alone, because picture questions share only a few prompts.
+   - Progress shown as "Question X of 7" and a star counter.
+   - Session ends with a summary: stars earned, a replay button, and a home button.
+   - A lesson is one screen, never a scroll. On a short phone, or with the
+     phone's large text, the guide, the pictures and the answer cards shrink
+     together so every answer stays visible. Four answers sit as two rows of two,
+     never three plus a stranded fourth.
+   - The Challenge round opens at 60 total stars and mixes one Big-level question
+     from seven different subjects. Its stars are bonus stars only.
+
+6. QUESTION TYPES
+   a. Choice: 3 or 4 answer cards. A card can have an emoji and a label.
+   b. Picture count: a big row of emoji above the answer cards (for counting).
+   c. Pattern or visual line: an emoji sequence shown above the cards.
+   d. Tap the body: the body outline; the child taps the correct part.
+   e. Picture only: the answer cards show a picture and no word, for the
+      Pictures subject, so a pre-reader can answer by looking. The word is kept
+      for TalkBack and the grown-ups dashboard.
+
+7. FEEDBACK RULES
+   - Never show a red X, buzzer, or the word "wrong".
+   - Wrong answer 1: "Hmm, try again!" with a shake animation.
+   - Wrong answer 2: "Look, the green one is the answer!" and the correct card or
+     body part gets a green border. The child can then tap it.
+   - Correct answer: Milo cheers, a star pops up (elasticOut), "Brilliant! Well done!",
+     and a Next button appears.
+   - Tapping the prompt card repeats the question aloud.
+
+8. ANIMATIONS (Flutter built-ins only, no extra animation packages)
+   - AnimationController + AnimatedBuilder: Milo bounces continuously.
+   - AnimatedSwitcher: fade between Milo's expressions.
+   - TweenAnimationBuilder: shake on a wrong answer.
+   - AnimatedScale with Curves.elasticOut: star pop-up on success.
+   - AnimatedContainer: border highlight on answer cards.
+
+9. PACKAGES
+   - Approved and in use: flutter_tts (narration), shared_preferences (on-device
+     progress), flutter_local_notifications + timezone (one daily reminder),
+     pdf + printing (printable worksheets), audioplayers (short character sounds),
+     path_provider + record (the grown-up's own voice recordings), in_app_purchase
+     (the one-time unlock only, see section 14).
+   - Not allowed unless the owner approves: ad, analytics, crash-reporting, network,
+     login, or animation packages (no lottie, firebase, admob).
+
+10. PRIVACY AND SAFETY (COPPA and Google Play Families policy)
+   - Offline only. No network calls, accounts, or logins.
+   - No ads, third-party analytics, or personal data collection.
+   - A child's voice is never recorded, and no audio ever leaves the phone.
+     A grown-up may optionally record four short lines (greeting, right answer,
+     try again, well done) in their own voice in the parent area. Those files are
+     stored only in the app's private documents folder, are never uploaded, and
+     are deleted when the grown-up deletes them or clears the app's data.
+   - No ads and no subscription. There is one approved one-time unlock (section
+     14) that a grown-up buys inside the parent area; it is the only purchase in
+     the app and a child can never reach it. No external links, chat, or social
+     features.
+   - Any parent area must sit behind a parent gate (a maths question adults answer).
+
+11. CODE STRUCTURE AND RULES
+   - Null safety on. Dart 3 syntax. Keep the code simple and commented for beginners.
+   - Files and their jobs:
+       lib/main.dart                       app entry, theme and text size
+       lib/data/models.dart                Level, Option, Question, Subject, characters, outfits
+       lib/data/questions/<subject>.dart   the 40 Little + 40 Middle + 40 Big questions
+       lib/data/questions/helpers.dart     q(), qi(), qip() and qb() question builders
+       lib/data/subjects.dart              the fourteen subjects, Maths random sums, Challenge
+       lib/data/progress.dart              stars, bonus stars, streaks, limits, outfit, settings,
+                                           and the free tier with its unlock helpers
+       lib/data/billing.dart               the one-time unlock seam: products, outcomes, fake store
+       lib/data/play_billing.dart          Google Play's billing behind that seam
+       lib/data/custom_questions.dart      the grown-up's own questions: model, checks, storage
+       lib/data/session_questions.dart     the session pool: built-in plus at most two of theirs
+       lib/data/questions/keep_english.dart words that must stay in Latin script in every language
+       lib/data/strings.dart               English, Gujarati and Hindi interface text
+       lib/data/content_language.dart      question text in the chosen language, maths prompt helpers
+       lib/data/questions/translations_gu.dart  generated Gujarati map for questions, answers, topics
+       lib/data/questions/translations_hi.dart  generated Hindi map for questions, answers, topics
+       lib/data/speech.dart                text-to-speech with a voice per friend
+       lib/data/sounds.dart                short offline cheer, oops and pop sounds
+       lib/data/haptics.dart               gentle vibration that respects the setting
+       lib/data/stickers.dart              stickers, sticker book pages and islands
+       lib/data/reading_model.dart         Reading, ReadingKind and the poem/story builders
+       lib/data/readings.dart              all sixty readings, filtered by level and kind
+       lib/data/readings/<level>.dart      ten poems and ten stories per age group
+       lib/data/worksheet.dart             printable worksheet PDF builder
+       lib/data/pdf_saver.dart             "Save as PDF" through the phone's own file picker
+       lib/data/reminders.dart             one local daily notification
+       lib/theme/kid_theme.dart            palette-backed colours, depth, theme
+       lib/theme/app_theme.dart            the three looks and their scene tones
+       lib/widgets/scene_background.dart   painted storybook scenes
+       lib/widgets/chunky.dart             chunky cards, buttons, star pills
+       lib/widgets/kid_scaffold.dart       scene-backed screen frame and title pill
+       lib/screens/home_screen.dart        subject grid, level picker, Play Park, Challenge
+       lib/screens/session_screen.dart     question flow, streaks, feedback, summary
+       lib/screens/games_hub_screen.dart   the Play Park and its star locks
+       lib/screens/library_screen.dart     poems and stories hub, kind and age pickers
+       lib/screens/reader_screen.dart      line-by-line reader with voice and language toggle
+       lib/games/                          the eleven mini games and their shared pieces
+       lib/screens/teach_guide_screen.dart  five rounds of correcting the guide
+       lib/screens/fruit_game_screen.dart  catch falling fruit for bonus stars
+       lib/screens/world_screen.dart       Milo's World map, sticker pages, outfits
+       lib/screens/parent_screen.dart      parent gate with Progress and Settings tabs
+       lib/screens/custom_questions_screen.dart  the grown-up's own questions list and form
+       lib/widgets/milo.dart               Milo character, outfits and animations
+       lib/widgets/body_outline.dart       body drawing and tap regions
+   - Write questions in English in lib/data/questions/<subject>.dart, never in
+     a screen. Their Gujarati and Hindi versions live in
+     lib/data/questions/translations_gu.dart and translations_hi.dart and are
+     looked up by lib/data/content_language.dart, so a screen never holds a
+     second language. Anything missing falls back to English.
+   - The English subject stays in English in every language, because those
+     questions are about English letters, sounds, spelling and rhymes. Mark
+     those lists with Question.keepEnglish.
+   - A few words stay in English even inside a translated sentence, because
+     translating them loses the point: a letter a child is asked to match, the
+     two letters that make one sound (ch, sh, th, wh), and the Western music
+     notes (Do Re Mi Fa So La Ti). They live in
+     lib/data/questions/keep_english.dart, and lib/data/content_language.dart
+     leaves them in Latin script. Ordinary short words such as "Hen", "Even" and
+     "Maps" are translated normally.
+   - Wording that means "the guide" names the friend the child picked
+     (Strings.guide, from Progress.instance.homeBuddy), never Milo by default.
+     Feature names keep their own name whoever is picked: Milo's World, Milo's
+     Market, and the outfit cards, which draw Milo. Teaching follows the guide.
+   - A question with a number inside the sentence uses the helpers in
+     lib/data/content_language.dart (mathsAfter, mathsHalf and so on) so both
+     versions are written in one place.
+   - The voice follows the words: Gujarati text uses the phone's Gujarati
+     voice, Devanagari uses Hindi, Latin uses English. If the phone has no
+     Gujarati voice, the grown-ups Settings tab says how to install it.
+   - Poems and stories are written by hand in English and Gujarati in
+     lib/data/readings/<level>.dart, ten of each per age group. A rhyme does not
+     survive machine translation, so they are not put through the question
+     translator. Keep the English and Gujarati line lists the same length,
+     because the reader speaks and highlights one line at a time. Ids never
+     change, so a finished reading keeps its tick.
+   - Put every piece of interface text in lib/data/strings.dart in English,
+     Gujarati and Hindi (Hindi may be left out and falls back to English).
+   - Three looks (Meadow Light, Night Garden, Sunset Pop) are chosen in the
+     grown-ups Settings tab and saved on the phone. Their colours and scenery
+     live in lib/theme/app_theme.dart; KidColors reads the active one. Screens
+     use the palette tokens (card, notice, panelEdge, okSoft, okEdge, okInk,
+     warmInk, alertInk, track, cardBorder, lockedGradient, warmGradient,
+     cardGradient) and KidColors.readableOn for text on a coloured tile. Keep
+     body text at 4.5:1 contrast and bold labels at 3:1; theme_test.dart checks
+     this. Do not add a font or animation package: google_fonts downloads at
+     runtime and would break the offline rule.
+   - Dispose all AnimationControllers and TTS objects in dispose().
+   - Use List.of() before shuffling a subject's question list (some lists are const).
+   - Per-level lesson sizes come from lib/theme/level_style.dart, one LevelStyle
+     per level, and LevelStyle.fitted(height:, textScale:) tightens the same
+     style so a lesson fits one screen. Do not hard-code per-level sizes in a
+     screen.
+   - Do not change feedback wording or the 7-question session length without asking.
+
+12. ANDROID SETUP
+   - Add the <queries> block from android_manifest_addition.xml to AndroidManifest.xml.
+   - Test on a real Android phone (USB debugging), then test the release build
+     with: flutter build appbundle.
+
+13. CONTENT GOALS (next steps, one at a time)
+   - Have a teacher check the Gujarati and Hindi question translations,
+     subject by subject, and read the hand-written poems and stories. The
+     questions are already translated by the build tool.
+   - More outfits and stickers earned through play.
+   - Check every question with a curriculum for the child's country and grade.
+   - The last four games in PLAN.md (Shadow Match, Shape Builder, Milo's
+     Shopping List, Colour Mix).
+
+   Built already: three levels, 40 questions per subject per level (20 for Know
+   your country), the picture-only Pictures subject and picture-pattern Reasoning
+   questions, a one-screen lesson that never hides an answer card, wording that
+   follows the chosen guide, the grown-ups area behind a maths gate with Progress and
+   Settings tabs, saved stars, bonus stars and streaks, teaching the guide, the Play Park
+   with eleven games, sixty poems and stories in the library (ten poems and ten
+   stories per age group, English and Gujarati), the Challenge round at 60 stars,
+   earned outfits, fourteen islands, 36 stickers over three pages, one daily
+   reminder, printable worksheets in all three languages with Print and Save as
+   PDF, the grown-up's own voice and own questions, a storyteller voice picker,
+   English, Gujarati and Hindi interface text, translated questions, answers and
+   topics, short character sounds, and the three saved looks (Meadow Light, Night
+   Garden, Sunset Pop), plus the free tier and the one-time unlock with its restore
+   (section 14).
+
+14. THE ONE-TIME UNLOCK (approved)
+   - No ads, no subscription, no accounts. The app is free to start and one
+     purchase opens the rest for ever on every phone signed into the same Google
+     account. Prices are set in Play Console, never in code: Rs 199 in India and
+     $3.99 abroad. The product ids are fixed once live: `unlock_all` and
+     `seasonal_pack`.
+   - Free for ever: the Little level, Maths, General Knowledge and Pictures, the
+     Catch the fruit and Memory Pairs games, the first three islands, the Meadow
+     Light look, the Play Park star locks, Challenge, Review with Milo, Teach the
+     guide, the daily goal and printable worksheets. Nothing a child has already
+     learned is taken away.
+   - Opened by the unlock: every other subject, the Middle and Big levels, every
+     other game, every other island, the Poems & Stories library, the Night Garden
+     and Sunset Pop looks, and every poem and story.
+   - The free tier is written down once, in `Progress`: `freeSubjectIds`,
+     `freeGameIds`, `freeThemeIds`, `freeIslandCount`, `hasAllLevels`,
+     `isSubjectUnlocked`, `isGameUnlocked`, `isThemeUnlocked`, `isIslandUnlocked`
+     and `isLibraryUnlocked`. A locked thing shows a padlock and the gentle
+     "Ask a grown-up" line, never a price.
+   - The unlock card lives in Grown-ups > Settings behind the maths gate. It shows
+     the store's own localised price when it can fetch it, "Unlock everything" and
+     "Restore purchase"; once bought it says "Everything is already open on this
+     device."
+   - Screens talk to `lib/data/billing.dart` only. The real store is
+     `lib/data/play_billing.dart` on `in_app_purchase`, created in `main.dart` on
+     Android only, with a quiet start-up check so a reinstall opens unlocked.
+     `com.android.vending.BILLING` is the only added permission; there is no AD_ID
+     and no INTERNET permission in the release manifest.
+   - Saved keys: `owns_full` (mirrors the purchase so the app opens offline;
+     Google Play holds the real one), `owned_packs`, and the local-only
+     `unlock_offers_seen`, `unlock_taps` and `purchases_ok`. All are in
+     `Progress.ownsKey` so backup and restore keep working.
+   - A phone that already had progress before the unlock existed is grandfathered
+     open by `_grandfatherUnlock()`; an explicit saved `false` is never overwritten.
+
+15. RELEASE CHECKLIST
+   - Google Play Families program: declare child audience, complete the Data safety
+     form, use only Families-approved SDKs. The answers and the parent-facing
+     policy are written down in `docs/privacy_policy.md`.
+   - Create the `unlock_all` product and its price in Play Console, add licence
+     testers, and test one live purchase and one live restore on a real account
+     before publishing.
+   - The package name is `com.dhruvapps.kidslearning` and is permanent; the app
+     icon and splash are drawn from the buddy painter by
+     `test/icon_gen_test.dart` (`ICON_GEN=1`) and no longer need replacing.
+   - Release builds sign with the upload key in `android/key.properties` and stop
+     with a clear message when it is missing; `docs/RELEASE.md` has the Android
+     Studio steps, the version rules and the upload checklist.
+   - Replace the placeholder support address in `docs/privacy_policy.md` and
+     publish that page at a public URL for the Play listing.
+   - Review every fact and answer with a teacher before publishing.
+
+HOW TO REBUILD THE PROJECT FROM SCRATCH
+=======================================
+1. flutter create body_buddies --platforms=android
+2. cd body_buddies
+3. flutter pub add flutter_tts shared_preferences flutter_local_notifications
+   timezone pdf printing audioplayers path_provider record in_app_purchase
+4. Add the <queries> block from android_manifest_addition.xml inside <manifest>,
+   and add <uses-permission android:name="com.android.vending.BILLING"/> for the
+   one-time unlock.
+5. Replace the default lib/ folder with the lib/ folder from this zip, copy
+   assets/ (sounds and the four Noto fonts), set the package id to
+   com.dhruvapps.kidslearning, and copy
+   android/app/src/main/kotlin/com/dhruvapps/kidslearning/MainActivity.kt, which
+   holds the "Save as PDF" file-picker channel.
+6. flutter run
+
+To redraw the launcher icon and splash from the app's own buddy painter, run
+`$env:ICON_GEN=1; flutter test test/icon_gen_test.dart` after the assets are in
+place.
+
+REPROMPT TEXT FOR OPENCODE OR CLAUDE
+====================================
+"Using REQUIREMENTS.txt, rebuild the Milo's Learning Club Flutter Android app.
+Cover all fourteen subjects in section 4 (Maths, English, General Knowledge,
+Reasoning, Pictures, Science and Body, Coding, Music, Geography, Environment,
+Culture, History, Computers and Know your country) with 40 questions per
+subject per level for Little, Middle and Big (20 for Know your country). Put the
+questions in lib/data/questions/<subject>.dart, use the file structure in
+section 11, use only the Flutter built-in animations in section 8, and keep the
+app offline with no ads or analytics, with the one-time unlock from section 14
+behind the parent gate. Then tell me the flutter pub add commands
+and the AndroidManifest changes I need."

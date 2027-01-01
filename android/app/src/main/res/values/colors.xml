@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The meadow's own colours, so the launcher icon, the splash and the first
+     frame of the app all agree. Values match AppPalettes.meadow in
+     lib/theme/app_theme.dart. -->
+<resources>
+    <color name="splash_background">#CDEFFF</color>
+    <color name="ic_launcher_background">#CDEFFF</color>
+</resources>
