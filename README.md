@@ -29,6 +29,19 @@ Test on a real Android phone with USB debugging, then build the release with:
 flutter build appbundle
 ```
 
+A release build signs with your own upload key from `android/key.properties`; a
+missing key stops the build with a message instead of quietly using the debug
+key. `docs/RELEASE.md` walks through making the key in Android Studio, the
+version rules and the Play Console checklist. The package id is
+`com.dhruvapps.kidslearning`.
+
+The launcher icon and the splash are drawn from the same buddy painter as the
+app. After changing Milo's head art or the meadow palette, redraw them with:
+
+```powershell
+$env:ICON_GEN=1; flutter test test/icon_gen_test.dart
+```
+
 ## Look and feel
 
 The app is drawn like a pop-up storybook diorama, using only Flutter's own
@@ -655,8 +668,9 @@ The expansion plan in `PLAN.md` is built. Ideas for later:
 3. More outfits and stickers earned through play.
 4. More games from `PLAN.md`: Shadow Match, Shape Builder, Milo's Shopping List
    and Colour Mix. The shared game shell does not need to change to add them.
-5. A release pass: new app icon, package name and Play Families data safety
-   form, plus the `unlock_all` and `seasonal_pack` products and licence testers
-   in Play Console, which cannot be set up from the build machine.
+5. A release pass: the app icon, splash, package id and privacy policy are done
+   (see `docs/RELEASE.md`); what is left is the upload key, the Play Families
+   data safety form, the `unlock_all` product and licence testers in Play
+   Console, which cannot be set up from the build machine.
 #   b o d d y _ b u d d i e s  
  
